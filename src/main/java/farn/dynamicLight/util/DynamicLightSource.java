@@ -17,7 +17,7 @@ public class DynamicLightSource
 	private int brightness = 15;
 	private int range = brightness * 2 + 1;
 	float[] cache = new float[range * range * range];
-	private Entity target;
+	private final Entity target;
 	public int currentItemID = 0;
 	private boolean worksUnderwater = true;
 	public int deathAge = -1;
@@ -68,10 +68,11 @@ public class DynamicLightSource
 		}
 		return 0.0F;
 	}
-	
+
+	@SuppressWarnings("all")
 	private boolean IsPutOutByWater()
 	{
-		return (!worksUnderwater && target.isWet());
+		return (!worksUnderwater && target.isInWater());
 	}
 
 	private void markBlocksDirty(World var1)

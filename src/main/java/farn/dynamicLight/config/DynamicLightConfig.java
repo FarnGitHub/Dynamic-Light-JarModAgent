@@ -17,7 +17,7 @@ public class DynamicLightConfig {
     public static void initializeSettingsFile(boolean doResetLight)
     {
         if(!init) {
-            settingsFile = new File(Minecraft.getMinecraftDir(), "dynamicLight_items.prop");
+            settingsFile = new File(Minecraft.getMinecraftDir(), "dynamicLight_items.properties");
             init = true;
         }
 
@@ -71,31 +71,26 @@ public class DynamicLightConfig {
 
     public static void writeDefaultSettingFile() {
         try {
-            BufferedWriter configWriter = new BufferedWriter(new FileWriter(settingsFile));
-            configWriter.write("#Format (note: ItemLightTimeLimit and WorksUnderwater are optional)" + newLine());
-            configWriter.write("#ItemID:MaximumBrightness:LightRange:ItemLightTimeLimit:WorksUnderwater(0 is false)" + newLine());
-            configWriter.write("#" + newLine());
-            configWriter.write("#" + newLine());
-            configWriter.write("#Torch" + newLine());
-            configWriter.write(Block.torchWood.blockID + ":15:31:-1:0" + newLine());
-            configWriter.write("#Glowstone dust" + newLine());
-            configWriter.write(Item.lightStoneDust.shiftedIndex + ":10:21" + newLine());
-            configWriter.write("#Glowstone" + newLine());
-            configWriter.write(Block.glowStone.blockID + ":12:25" + newLine());
-            configWriter.write("#Jack o Lantern" + newLine());
-            configWriter.write(Block.pumpkinLantern.blockID + ":15:31" + newLine());
-            configWriter.write("#Bucket of Lava" + newLine());
-            configWriter.write(Item.bucketLava.shiftedIndex + ":15:31" + newLine());
-            configWriter.write("#Redstone Torch" + newLine());
-            configWriter.write(Block.torchRedstoneActive.blockID + ":10:21" + newLine());
+            PrintWriter configWriter = new PrintWriter(new FileWriter(settingsFile));
+            configWriter.println("#Format (note: ItemLightTimeLimit and WorksUnderwater are optional)");
+            configWriter.println("#ItemID:MaximumBrightness:LightRange:ItemLightTimeLimit:WorksUnderwater(0 is false)");
+            configWriter.println("#");
+            configWriter.println("#Torch");
+            configWriter.println(Block.torchWood.blockID + ":15:31:-1:0");
+            configWriter.println("#Glowstone dust");
+            configWriter.println(Item.lightStoneDust.shiftedIndex + ":10:21");
+            configWriter.println("#Glowstone");
+            configWriter.println(Block.glowStone.blockID + ":12:25");
+            configWriter.println("#Jack o Lantern");
+            configWriter.println(Block.pumpkinLantern.blockID + ":15:31");
+            configWriter.println("#Bucket of Lava");
+            configWriter.println(Item.bucketLava.shiftedIndex + ":15:31");
+            configWriter.println("#Redstone Torch");
+            configWriter.println(Block.torchRedstoneActive.blockID + ":10:21");
             configWriter.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public static String newLine() {
-        return System.getProperty("line.separator");
     }
 
 }
